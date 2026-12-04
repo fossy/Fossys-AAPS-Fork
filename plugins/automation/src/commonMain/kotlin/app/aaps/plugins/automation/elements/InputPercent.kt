@@ -10,7 +10,7 @@ class InputPercent() {
 
     companion object {
 
-        const val MIN = 50.0
-        const val MAX = 130.0
+        const val MIN =  10.0
+        const val MAX = 250.0
     }
 }
