@@ -34,9 +34,9 @@ class InputBg(profileFunction: ProfileFunction) {
 
     companion object {
 
-        const val MMOL_MIN = 3.0
-        const val MMOL_MAX = 20.0
-        const val MGDL_MIN = 54.0
-        const val MGDL_MAX = 360.0
+        const val MMOL_MIN =   2.0
+        const val MMOL_MAX =  23.0
+        const val MGDL_MIN =  40.0
+        const val MGDL_MAX = 400.0
     }
 }
