@@ -284,8 +284,13 @@ jobs:
 
       - name: Rename APKs with version
         run: |
-          mv app/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk aaps-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
-          mv wear/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk aaps-wear-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
+          #mv app/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk aaps-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
+          #mv wear/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk aaps-wear-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
+          mkdir out
+          mv app/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk out/aaps-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
+          mv wear/build/outputs/apk/${{ env.VARIANT_FLAVOR }}/${{ env.VARIANT_TYPE }}/*.apk out/aaps-wear-${{ env.VERSION }}${{ env.VERSION_SUFFIX }}.apk
+          #+mv aaps/app/build/outputs/apk/"$FLAVOR"/"$TYPE"/*.apk "out/aaps-$VERSION$SUFFIX.apk"
+          #+mv aaps/wear/build/outputs/apk/"$FLAVOR"/"$TYPE"/*.apk "out/aaps-wear-$VERSION$SUFFIX.apk"
 
       ##- name: Upload APKs to Google Drive
         ##run: |
