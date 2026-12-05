@@ -292,6 +292,48 @@ jobs:
           #+mv aaps/app/build/outputs/apk/"$FLAVOR"/"$TYPE"/*.apk "out/aaps-$VERSION$SUFFIX.apk"
           #+mv aaps/wear/build/outputs/apk/"$FLAVOR"/"$TYPE"/*.apk "out/aaps-wear-$VERSION$SUFFIX.apk"
 
+      # Without Google Drive the check job only lets private repositories get this far.
+      # archive: false uploads the APK itself (no zip), so the phone can install it directly.
+      - name: Upload phone APK (download it from this page)
+        id: phone
+        if: ${{ needs.check.outputs.private == 'true' || env.HAS_GDRIVE != 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: out/aaps-${{ env.VERSION }}${{ env.SUFFIX }}.apk
+          archive: false
+          retention-days: 14
+
+      - name: Upload watch APK
+        id: wear
+        if: ${{ needs.check.outputs.private == 'true' || env.HAS_GDRIVE != 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: out/aaps-wear-${{ env.VERSION }}${{ env.SUFFIX }}.apk
+          archive: false
+          retention-days: 14
+
+      - name: Show download links
+        if: ${{ steps.phone.outputs.artifact-url != '' }}
+        env:
+          PHONE_URL: ${{ steps.phone.outputs.artifact-url }}
+          WEAR_URL: ${{ steps.wear.outputs.artifact-url }}
+        run: |
+          {
+            echo "> [!WARNING]"
+            echo "> **Before you install: back up your settings!**"
+            echo "> 1. AAPS → Maintenance → **Export settings**"
+            echo "> 2. Copy the exported file **off the phone** (Google Drive, Dropbox…)"
+            echo ">"
+            echo "> [How to export settings](https://androidaps.readthedocs.io/en/latest/Maintenance/ExportImportSettings.html) · [AAPS FAQ: backups](https://androidaps.readthedocs.io/en/latest/UsefulLinks/FAQ.html#how-to-organize-my-backups)"
+            echo
+            echo "## 📱 [Download AAPS $VERSION]($PHONE_URL)"
+            echo "Open this page on your phone in the web browser (not the GitHub app), tap the link, then tap the downloaded file to install."
+            echo
+            echo "⌚ [Watch: aaps-wear-$VERSION$SUFFIX.apk]($WEAR_URL) (only for a smartwatch)"
+            echo
+            echo "_Available for 14 days._"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       ##- name: Upload APKs to Google Drive
         ##run: |
           ##set -e
