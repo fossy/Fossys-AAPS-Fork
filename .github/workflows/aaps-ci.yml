@@ -1,4 +1,4 @@
-name: AAPS Build Fork
+name: AAPS CI
 
 on:
   workflow_dispatch:
