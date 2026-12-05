@@ -77,7 +77,7 @@ jobs:
           S_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           S_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           S_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          S_GDRIVE_OAUTH2: ${{ secrets.GDRIVE_OAUTH2 }}
+          ##S_GDRIVE_OAUTH2: ${{ secrets.GDRIVE_OAUTH2 }}
         run: |
           # The heredoc form of GITHUB_ENV keeps any value intact, newlines
           # included. The delimiter is random so that no value can close the
@@ -105,7 +105,7 @@ jobs:
             emit KEY_ALIAS         "$S_KEY_ALIAS"
             emit KEY_PASSWORD      "$S_KEY_PASSWORD"
           fi
-          emit GDRIVE_OAUTH2 "$S_GDRIVE_OAUTH2"
+          ##emit GDRIVE_OAUTH2 "$S_GDRIVE_OAUTH2"
 
       - name: Check Secrets
         run: |
@@ -120,7 +120,7 @@ jobs:
           }
 
           # Check secrets
-          check_secret "$GDRIVE_OAUTH2" "GDRIVE_OAUTH2"
+          ##check_secret "$GDRIVE_OAUTH2" "GDRIVE_OAUTH2"
 
           check_secret "$KEYSTORE_BASE64" "KEYSTORE_BASE64"
           check_secret "$KEYSTORE_PASSWORD" "KEYSTORE_PASSWORD"
@@ -172,19 +172,19 @@ jobs:
         run: |
           # GDRIVE_OAUTH2 is already in the environment from the decode step
           # above, so nothing has to be pasted into the script text here either.
-          DELIM="AAPS_EOF_$(openssl rand -hex 16)"
-          emit_masked() {
-            echo "::add-mask::$2"
-            printf '%s<<%s\n%s\n%s\n' "$1" "$DELIM" "$2" "$DELIM" >> "$GITHUB_ENV"
-          }
+          ##DELIM="AAPS_EOF_$(openssl rand -hex 16)"
+          ##emit_masked() {
+          ##  echo "::add-mask::$2"
+          ##  printf '%s<<%s\n%s\n%s\n' "$1" "$DELIM" "$2" "$DELIM" >> "$GITHUB_ENV"
+          ##}
 
-          echo "🔐 Decoding GDRIVE_OAUTH2..."
-          DECODED=$(printf '%s' "$GDRIVE_OAUTH2" | base64 -d)
+          ##echo "🔐 Decoding GDRIVE_OAUTH2..."
+          ##DECODED=$(printf '%s' "$GDRIVE_OAUTH2" | base64 -d)
 
-          emit_masked GDRIVE_CLIENT_ID     "$(printf '%s' "$DECODED" | cut -d'|' -f1)"
-          emit_masked GDRIVE_REFRESH_TOKEN "$(printf '%s' "$DECODED" | cut -d'|' -f2)"
+          ##emit_masked GDRIVE_CLIENT_ID     "$(printf '%s' "$DECODED" | cut -d'|' -f1)"
+          ##emit_masked GDRIVE_REFRESH_TOKEN "$(printf '%s' "$DECODED" | cut -d'|' -f2)"
 
-          echo "✅ GDRIVE_CLIENT_ID and GDRIVE_REFRESH_TOKEN extracted from GDRIVE_OAUTH2"
+          ##echo "✅ GDRIVE_CLIENT_ID and GDRIVE_REFRESH_TOKEN extracted from GDRIVE_OAUTH2"
 
       - name: Retrieving Google Drive access token
         run: |
